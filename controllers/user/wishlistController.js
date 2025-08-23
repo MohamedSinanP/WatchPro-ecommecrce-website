@@ -15,33 +15,59 @@ const loadWishlistPage = async (req, res) => {
       return res.render('user/wishlist', { products: [], coupons: coupons });
     }
 
-
     const productsWithImages = await Promise.all(
       wishlist.products.map(async (product) => {
         const productDetails = await productModel.findById(product.productId).lean();
 
+        if (!productDetails) {
+          return null;
+        }
+
+        const totalVariantStock = productDetails.variants && productDetails.variants.length > 0
+          ? productDetails.variants.reduce((total, variant) => total + variant.stock, 0)
+          : productDetails.stock;
+        const availableVariants = productDetails.variants && productDetails.variants.length > 0
+          ? productDetails.variants.filter(variant => variant.stock > 0)
+          : [];
 
         return {
           ...product,
-          id: productDetails ? productDetails._id : '',
-          name: productDetails ? productDetails.name : '',
-          price: productDetails ? productDetails.price : 0,
-          stock: productDetails ? productDetails.stock : 0,
+          id: productDetails._id,
+          name: productDetails.name,
+          price: productDetails.price,
+          stock: totalVariantStock,
+          originalPrice: productDetails.originalPrice || null,
           quantity: product.quantity,
-          imageUrl: productDetails ? productDetails.images[productDetails.images.length - 1] : '',
-
+          imageUrl: productDetails.images && productDetails.images.length > 0
+            ? productDetails.images[0]
+            : '',
+          variants: productDetails.variants || [],
+          availableVariants: availableVariants,
+          hasVariants: productDetails.variants && productDetails.variants.length > 0,
+          brand: productDetails.brand || '',
+          category: productDetails.category || '',
+          isListed: productDetails.isListed !== false
         };
       })
     );
 
+    const validProducts = productsWithImages.filter(product => product !== null);
+
+    if (validProducts.length < productsWithImages.length) {
+      const validProductIds = validProducts.map(p => p.productId);
+      wishlist.products = wishlist.products.filter(p =>
+        validProductIds.includes(p.productId.toString())
+      );
+      await wishlist.save();
+    }
 
     res.render('user/wishlist', {
-      products: productsWithImages,
+      products: validProducts,
       wishlistId: wishlist._id,
       coupons: coupons
     });
   } catch (error) {
-    console.error(error);
+    console.error('Error loading wishlist page:', error);
     res.status(500).json({ message: 'Internal server error' });
   }
 }

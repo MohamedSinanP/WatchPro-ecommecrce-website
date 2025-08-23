@@ -189,7 +189,7 @@ function showProductDetails(button) {
   statusBadge.textContent = orderData.status || 'Ordered';
   statusBadge.className = `badge ${getStatusBadgeClass(orderData.status)}`;
   document.getElementById('modal-original-total').textContent = orderData.originalTotal || 'N/A';
-  document.getElementById('modal-order-discount').textContent = orderData.totalDiscount || '0';
+  document.getElementById('modal-order-discount').textContent = orderData.totalDiscount.toFixed(2) || '0';
   document.getElementById('modal-coupon-code').textContent = orderData.couponCode || orderData.appliedCoupon || 'N/A';
   document.getElementById('modal-coupon-discount').textContent = orderData.couponDiscount || '0';
   document.getElementById('modal-order-total').textContent = orderData.total || '0';

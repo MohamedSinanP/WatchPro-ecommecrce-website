@@ -6,6 +6,19 @@ $(document).ready(function () {
         positionClass: 'toast-top-right'
     };
 
+    // Handle size selection to enable/disable Add to Cart button
+    $('.variant-select').on('change', function () {
+        const $select = $(this);
+        const productId = $select.data('product-id');
+        const $addButton = $(`.js-addcart-detail[data-product-id="${productId}"]`);
+
+        if ($select.val()) {
+            $addButton.prop('disabled', false);
+        } else {
+            $addButton.prop('disabled', true);
+        }
+    });
+
     // Fetch cart status to hide Add to Cart buttons for products in cart
     function updateCartButtons() {
         axios.get('/api/cart')
@@ -32,26 +45,41 @@ $(document).ready(function () {
     $('.js-addcart-detail').on('click', function (e) {
         e.preventDefault();
         let $button = $(this);
-        $button.prop('disabled', true); // Prevent multiple clicks
 
         let productId = $button.data('product-id');
         let productName = $button.data('product-name');
         let productPrice = $button.data('product-price');
         let productQuantity = $button.data('product-quantity');
 
+        // Get the selected variant size
+        const $sizeSelect = $(`.variant-select[data-product-id="${productId}"]`);
+        const selectedSize = $sizeSelect.val();
+
+        // Validate size selection
+        if (!selectedSize) {
+            showToast('error', 'Please select a size before adding to cart');
+            return;
+        }
+
+        $button.prop('disabled', true); // Prevent multiple clicks
+
         let productData = {
             productId: productId,
             name: productName,
             price: productPrice,
-            quantity: productQuantity
+            quantity: productQuantity,
+            variantSize: selectedSize  // Add the selected size
         };
 
         axios.post('/cart', productData)
             .then(response => {
                 if (response.data.success) {
                     showToast('success', response.data.message || 'Product added to cart successfully!');
-                    // Hide the Add to Cart button after successful addition
+                    // Hide the Add to Cart button and size selector after successful addition
                     $button.fadeOut(300, function () {
+                        $(this).remove();
+                    });
+                    $sizeSelect.fadeOut(300, function () {
                         $(this).remove();
                     });
                     // Optionally remove from wishlist after adding to cart
