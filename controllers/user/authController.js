@@ -61,7 +61,19 @@ const sendVerificationEmail = async (email, otp) => {
       to: email,
       subject: "Verify your account",
       text: `Your OTP is ${otp}`,
-      html: `<b>Your OTP : ${otp} </b>`
+      html: `
+    <div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto; padding: 25px; color: #333;">
+      <h2>Welcome to WatchPro!</h2>
+
+      <p>Thank you for creating an account with us. We're happy to have you here!</p>
+
+      <p>Please use the OTP below to verify your email address:</p>
+
+      <h2 style="letter-spacing: 6px; color: #222;">${otp}</h2>
+
+      <p>If you didn't request this verification, you can safely ignore this email.</p>
+    </div>
+  `
     });
 
     return info.accepted.length > 0;
@@ -170,6 +182,7 @@ const verifyOtp = async (req, res) => {
 
 
       req.session.user = saveUserData._id;
+      req.session.isAuthenticated = true;
 
       res.json({ success: true, redirectUrl: "/home" })
     } else {

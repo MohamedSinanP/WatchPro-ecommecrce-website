@@ -1,10 +1,12 @@
 :root {
-  --primary-color: #007bff;
-  --primary-hover: #0056b3;
-  --google-color: #db4437;
-  --google-hover: #c33c2e;
-  --facebook-color: #4267b2;
-  --facebook-hover: #365899;
+  --primary-color: #717fe0;
+  --primary-hover: #5a68c8;
+  --google-color: #717fe0;
+  --google-hover: #5a68c8;
+  --facebook-color: #717fe0;
+  --facebook-hover: #5a68c8;
+  --text-color: #000000;
+  --input-border: #bbbbbb;
   --border-radius: 6px;
   --font-size-base: 1rem;
   --font-size-small: 0.875rem;
@@ -15,7 +17,8 @@
 
 body {
   font-family: var(--font-family);
-  background-color: #f4f4f4;
+  background-color: #ffffff;
+  color: var(--text-color);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -25,8 +28,9 @@ body {
 
 .container {
   background: #ffffff;
+  border: 1px solid #e5e5e5;
   border-radius: var(--border-radius);
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
   width: 100%;
   max-width: 400px;
   padding: 24px;
@@ -35,7 +39,7 @@ body {
 
 h2 {
   margin-bottom: 1rem;
-  color: #333;
+  color: var(--text-color);
   font-size: 1.5rem;
 }
 
@@ -45,14 +49,27 @@ form {
   gap: 12px;
 }
 
+p {
+  color: var(--text-color);
+}
+
 input,
 button {
   padding: var(--input-padding);
   border-radius: var(--border-radius);
-  border: 1px solid #ccc;
+  border: 1px solid var(--input-border);
   font-size: var(--font-size-base);
   width: 100%;
   box-sizing: border-box;
+}
+
+input {
+  background-color: #ffffff;
+  color: var(--text-color);
+}
+
+input::placeholder {
+  color: rgba(0, 0, 0, 0.55);
 }
 
 input:focus {
@@ -62,7 +79,7 @@ input:focus {
 
 button {
   background-color: var(--primary-color);
-  color: #fff;
+  color: #ffffff;
   border: none;
   cursor: pointer;
   transition: background-color var(--transition-speed) ease;
@@ -78,7 +95,7 @@ button:hover {
 
 .social-login p {
   margin-bottom: 0.75rem;
-  color: #555;
+  color: var(--text-color);
   font-size: var(--font-size-small);
 }
 
@@ -97,7 +114,7 @@ button:hover {
 
 .google-btn {
   background-color: var(--google-color);
-  color: #fff;
+  color: #ffffff;
 }
 
 .google-btn:hover {
@@ -106,7 +123,7 @@ button:hover {
 
 .facebook-btn {
   background-color: var(--facebook-color);
-  color: #fff;
+  color: #000000;
 }
 
 .facebook-btn:hover {
@@ -118,15 +135,27 @@ button:hover {
   height: 20px;
 }
 
+/* links inside the social buttons must stay black */
+.social-login button a,
+.social-login button a:hover {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 a {
-  color: var(--primary-color);
+  color: #000000;
+  font-weight: 600;
   text-decoration: none;
   transition: color var(--transition-speed) ease;
 }
 
 a:hover {
-  color: var(--primary-hover);
+  color: var(--primary-color);
 }
+
 .password-wrapper {
   position: relative;
 }
@@ -141,5 +170,5 @@ a:hover {
   right: 12px;
   transform: translateY(-50%);
   cursor: pointer;
-  color: #888;
+  color: #000000;
 }

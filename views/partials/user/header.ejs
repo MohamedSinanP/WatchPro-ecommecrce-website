@@ -10,25 +10,20 @@
         </div>
 
         <div class="right-top-bar flex-w h-full">
-          <a href="#" class="flex-c-m trans-04 p-lr-25">
-            Help & FAQs
-          </a>
 
           <% if (isAuthenticated) { %>
-            <a href="/profile" class="flex-c-m trans-04 p-lr-25">Welcome, <%= userName %></a>
+            <a href="/profile" class="flex-c-m trans-04 p-lr-25">
+              <%= userName %>
+                <i class="fa fa-angle-right m-l-5"></i>
+            </a>
             <% } else { %>
-              <a href="/login" class="flex-c-m trans-04 p-lr-25">log in</a>
+              <a href="/login" class="flex-c-m trans-04 p-lr-25">
+                Login
+              </a>
               <% } %>
 
-
-                <a href="#" class="flex-c-m trans-04 p-lr-25">
-                  EN
-                </a>
-
-                <a href="#" class="flex-c-m trans-04 p-lr-25">
-                  USD
-                </a>
         </div>
+
       </div>
     </div>
 
@@ -110,34 +105,6 @@
 
   <!-- Menu Mobile -->
   <div class="menu-mobile">
-    <ul class="topbar-mobile">
-      <li>
-        <div class="left-top-bar">
-          Free shipping for standard order over $100
-        </div>
-      </li>
-
-      <li>
-        <div class="right-top-bar flex-w h-full">
-          <a href="#" class="flex-c-m p-lr-10 trans-04">
-            Help & FAQs
-          </a>
-
-          <% if (isAuthenticated) { %>
-            <a href="/profile" class="flex-c-m trans-04 p-lr-25">Welcome, <%= user.fullName %>!</a>
-            <% } else { %>
-              <a href="/login" class="flex-c-m trans-04 p-lr-25">log in</a>
-              <% } %>
-                <a href="#" class="flex-c-m p-lr-10 trans-04">
-                  EN
-                </a>
-
-                <a href="#" class="flex-c-m p-lr-10 trans-04">
-                  USD
-                </a>
-        </div>
-      </li>
-    </ul>
 
     <ul class="main-menu-m">
       <li>
@@ -155,8 +122,24 @@
       <li>
         <a href="/contact">Contact</a>
       </li>
+
+      <!-- Authentication Menu -->
+      <li>
+        <% if (isAuthenticated) { %>
+          <a href="/profile" class="flex-w flex-sb-m">
+            <span>
+              <%= user.fullName %>
+            </span>
+            <i class="fa fa-angle-right"></i>
+          </a>
+          <% } else { %>
+            <a href="/login">Login</a>
+            <% } %>
+      </li>
+
     </ul>
   </div>
+
 
   <!-- Modal Search -->
   <div class="modal-search-header flex-c-m trans-04 js-hide-modal-search">
