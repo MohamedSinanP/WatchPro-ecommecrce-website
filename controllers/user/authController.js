@@ -184,7 +184,20 @@ const verifyOtp = async (req, res) => {
       req.session.user = saveUserData._id;
       req.session.isAuthenticated = true;
 
-      res.json({ success: true, redirectUrl: "/home" })
+      req.session.save((err) => {
+        if (err) {
+          console.error("Session save error:", err);
+          return res.status(500).json({
+            success: false,
+            message: "Unable to create session"
+          });
+        }
+
+        return res.json({
+          success: true,
+          redirectUrl: "/home"
+        });
+      });
     } else {
       res.status(400).json({ success: false, message: "Invalid OTP , Please try again" })
     }
@@ -248,7 +261,16 @@ const login = async (req, res) => {
     req.session.isAuthenticated = true;
     req.session.user = findUser._id;
 
-    return res.redirect('/home');
+    req.session.save((err) => {
+      if (err) {
+        console.error("Session save error:", err);
+        return res.render('user/login', {
+          message: 'Unable to create session. Please try again.'
+        });
+      }
+
+      return res.redirect('/home');
+    });
   } catch (error) {
     console.error(error);
     return res.render('user/login', { message: 'An error occurred, please try again' });
